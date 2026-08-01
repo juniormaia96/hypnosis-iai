@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Hypnosis Studio",
+  "version": "4.0.0",
+  "description": "Complete visual editor - styles, content, effects, tags, semantics",
+  "permissions": ["scripting", "activeTab", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["https://hypnosis-iai.pages.dev/*"],
+      "js": ["studio.js"],
+      "css": ["studio-styles.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

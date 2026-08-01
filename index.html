@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypnosis — Linha de Defesa Invisível | IAI</title>
+<meta name="description" content="Hypnosis: sistema autônomo e não cinético de defesa GNSS da IAI. Detecta, interfere e falsifica sinais de ameaças guiadas por GNSS antes que elas cheguem.">
+<link rel="canonical" href="https://hypnosis-iai.pages.dev/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hypnosis — Linha de Defesa Invisível | IAI">
+<meta property="og:description" content="Hypnosis: sistema autônomo e não cinético de defesa GNSS da IAI. Detecta, interfere e falsifica sinais de ameaças guiadas por GNSS antes que elas cheguem.">
+<meta property="og:image" content="https://hypnosis-iai.pages.dev/assets/frames/frame_0001.webp">
+<meta property="og:url" content="https://hypnosis-iai.pages.dev/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hypnosis — Linha de Defesa Invisível | IAI">
+<meta name="twitter:description" content="Sistema autônomo e não cinético de defesa GNSS da IAI.">
+<meta name="twitter:image" content="https://hypnosis-iai.pages.dev/assets/frames/frame_0001.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Israel Aerospace Industries",
+  "url": "https://hypnosis-iai.pages.dev/",
+  "logo": "https://hypnosis-iai.pages.dev/assets/logo-iai.svg",
+  "description": "Hypnosis: sistema autônomo e não cinético de defesa GNSS da IAI."
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<!-- GSAP loaded dynamically in JS, not blocking critical rendering path -->
+<!-- Non-blocking font load: media="print" + onload swap trick — the stylesheet
+     downloads without holding up first paint, then flips to all-media once ready.
+     noscript fallback covers the no-JS case. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Roboto+Mono:wght@400&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family+Roboto+Mono:wght@400&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --bg: #000000;
+    --surface: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #FFFFFF;
+    --red: #E14B4B;
+    --red-dim: rgba(225, 75, 75, 0.12);
+    --ink: #F2F2F2;
+    --ink-2: rgba(242, 242, 242, 0.74);
+    --ink-3: rgba(242, 242, 242, 0.55);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { scrollbar-width: none; -ms-overflow-style: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+  body {
+    font-family: 'Roboto Mono', monospace;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+  }
+  @media(max-width:900px) { body { padding-bottom: 0; } }
+
+  h1, h2, h3 { font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+  p, span, div, a, li, label, input, textarea, button { font-weight: 400; }
+  p { text-wrap: pretty; } /* avoids a lone last word ("widow") wherever supported */
+  a { color: inherit; text-decoration: none; }
+  img, video { max-width: 100%; display: block; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 768px) { .container { padding: 0 20px; } }
+
+  #preloader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 0.6s ease,visibility 0.6s ease}#preloader.done{opacity:0;visibility:hidden;pointer-events:none}.preloader-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:60px 80px}#preloader svg.logo-mark{width:420px;height:auto;opacity:0;animation:preloader-in 0.6s ease forwards 0.1s}#preloader svg.logo-mark path{fill:#FFFFFF !important}@keyframes preloader-in{to{opacity:1}}.preloader-type{font-family:'Inter',sans-serif;font-weight:600;font-size:28px;letter-spacing:0.04em;color:#FFFFFF;opacity:0;animation:preloader-in 0.4s ease forwards 0.7s}.preloader-type::after{content:'';display:inline-block;width:2px;height:22px;background:#fff;margin-left:3px;vertical-align:middle;animation:caret-blink 0.8s step-end infinite}.preloader-type.type-done::after{animation:none;opacity:0}@keyframes caret-blink{50%{opacity:0}}@media(max-width:640px){#preloader svg.logo-mark{width:220px}.preloader-type{font-size:20px}.preloader-inner{padding:40px 32px}}
+
+  body.preloading{overflow:hidden;height:100vh}.progress-rail{position:fixed;top:50%;right:28px;transform:translateY(-50%);width:2px;height:30vh;background:rgba(255,255,255,0.12);z-index:300;border-radius:2px}.progress-fill{position:absolute;top:0;left:0;width:100%;height:100%;background:#FFFFFF;transform:scaleY(0);transform-origin:top;will-change:transform;border-radius:2px}@media(max-width:640px){.progress-rail{right:16px;height:24vh}}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:200;border-bottom:1px solid var(--border);display:flex;justify-content:center}nav::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,0.75);backdrop-filter:blur(12px)}.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;max-width:1280px;width:100%;gap:20px}.logo{display:flex;align-items:center;opacity:1;transition:opacity 0.15s ease}.logo:hover{opacity:0.6}.logo img{height:29px;width:auto}.nav-links{display:flex;gap:28px;font-size:14px;color:var(--ink-2);font-family:'IBM Plex Sans',sans-serif}.nav-links a:hover{color:var(--accent)}.nav-right{display:flex;align-items:center;gap:14px}.nav-cta{border:1px solid var(--border);color:var(--ink);padding:8px 18px;border-radius:2px;font-size:12px;transition:all 0.15s ease;white-space:nowrap;font-family:'IBM Plex Sans',sans-serif}.nav-cta:hover{background:var(--accent);color:#000;border-color:var(--accent)}.hamburger{display:none;position:relative;z-index:201;flex-direction:column;justify-content:center;gap:4px;width:24px;height:24px;background:none;border:none;cursor:pointer;padding:0;flex-shrink:0}.hamburger span{display:block;width:100%;height:1.5px;background:#fff;transition:transform 0.25s ease,opacity 0.2s ease}.hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}.hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}.hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+  @media(max-width:900px){.hamburger{display:flex}.nav-cta{display:none}.logo img{height:32px}.nav-links{position:fixed;top:0;left:0;right:0;bottom:0;z-index:199;background:rgba(0,0,0,0.75);backdrop-filter:blur(12px);flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:32px 32px 32px 32px;padding-top:80px;gap:20px;font-size:16px;color:var(--ink);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity 0.25s ease,transform 0.25s ease,visibility 0.25s}.nav-links.open{opacity:1;visibility:visible;transform:translateY(0)}.mobile-menu-logo{display:block;position:absolute;top:16px;left:32px;opacity:1;transition:opacity 0.15s ease}.mobile-menu-logo:hover{opacity:0.6}.mobile-menu-logo img{height:32px;width:auto}.nav-cta-mobile{display:block;margin-top:8px;border:1px solid var(--border);color:var(--ink);padding:12px 22px;border-radius:2px;font-size:16px;transition:all 0.15s ease}.nav-cta-mobile:hover{background:var(--accent);color:#000;border-color:var(--accent)}}@media(min-width:901px){.mobile-menu-logo{display:none}.nav-cta-mobile{display:none}}
+
+  .lang-switch{position:relative}.lang-btn{display:flex;align-items:center;gap:6px;background:transparent;border:none;color:var(--ink);padding:7px 4px;border-radius:2px;font-size:12px;cursor:pointer;transition:opacity 0.15s ease}.lang-btn:hover{opacity:0.6}.lang-btn svg{width:15px;height:15px;flex-shrink:0}.lang-btn .lang-chevron{width:11px;height:11px;transition:transform 0.2s ease}.lang-btn[aria-expanded="true"] .lang-chevron{transform:rotate(180deg)}.lang-menu{position:absolute;top:calc(100% + 8px);right:0;background:#0a0a0a;border:1px solid var(--border);border-radius:4px;min-width:160px;padding:6px;display:none;flex-direction:column;gap:2px}.lang-menu.open{display:flex}.lang-option{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:2px;font-size:12px;color:var(--ink-2);cursor:pointer;transition:background 0.12s ease,color 0.12s ease;font-family:'IBM Plex Sans',sans-serif}.lang-option:hover{background:rgba(255,255,255,0.06);color:var(--ink)}.lang-option.active{color:var(--ink)}.lang-option.active::after{content:'✓';color:var(--ink)}
+
+  .stage{position:relative;width:100%;height:100vh;overflow:hidden;background:var(--bg)}.stage video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:grayscale(0.15) contrast(1.05)}.stage-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.65) 0%,rgba(0,0,0,0.32) 30%,rgba(0,0,0,0.42) 70%,rgba(0,0,0,0.85) 100%)}.panel-label,.pillar-step,.section-label,.scenario-tag{font-size:14px;font-weight:400;letter-spacing:0.02em;text-transform:none;color:rgba(255,255,255,0.76);font-family:'IBM Plex Sans',sans-serif;background:none;border:none;padding:0;margin:0 0 12px;display:block}
+
+  .scene{position:absolute;top:50%;transform:translateY(-50%);width:min(480px,42vw);text-align:left;opacity:0;pointer-events:none;transition:opacity 1.4s cubic-bezier(0.4,0,0.2,1);z-index:2;visibility:hidden}.scene.active{opacity:1;pointer-events:auto;visibility:visible}.scene.align-left{left:max(56px,calc(50% - 620px))}.scene.align-right{left:auto;right:max(56px,calc(50% - 620px))}.scene h2{font-size:clamp(20px,2.4vw,28px);line-height:1.25;text-shadow:0 2px 20px rgba(0,0,0,0.75);text-wrap:balance}.scene h1{font-size:clamp(24px,3.4vw,48px);line-height:1.2;text-shadow:0 2px 20px rgba(0,0,0,0.75);font-weight:600;letter-spacing:-0.005em;text-wrap:balance}.scene .sub{margin-top:12px;color:var(--ink-2);font-size:16px;text-shadow:0 1px 12px rgba(0,0,0,0.8)}.scene .ctas{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap}.scene-panel{max-height:82vh;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}.scene-panel::-webkit-scrollbar{display:none;width:0;height:0}.panel-card{padding:0}.panel-label{margin-bottom:12px;text-shadow:0 1px 10px rgba(0,0,0,0.85)}.panel-card h2{font-size:clamp(20px,2.4vw,28px);line-height:1.25;margin-bottom:8px;text-shadow:0 2px 16px rgba(0,0,0,0.75)}.panel-card p:not(.panel-label):not(.pillar-step):not(.scenario-tag):not(.section-label){font-size:16px;color:var(--ink-2);margin-bottom:10px;text-shadow:0 1px 10px rgba(0,0,0,0.85)}.panel-card p:last-child{margin-bottom:0}.panel-card .highlight-line{color:var(--ink)}@media(min-width:901px){.scene .sub,.panel-card p:not(.panel-label):not(.pillar-step):not(.scenario-tag):not(.section-label),.section-header p:not(.panel-label):not(.pillar-step):not(.scenario-tag):not(.section-label){font-size:16px!important}}@media(max-width:900px){.scene{width:min(520px,88vw);text-align:left;left:50% !important;right:auto !important;transform:translateX(-50%);top:80px}.scene.align-left.active:first-of-type{top:80px}.scene .sub,.panel-card p{text-align:left}.scene .ctas{justify-content:flex-start}.scene h2,.panel-card h2,.section-header h2{font-size:24px}.scene .sub,.panel-card p:not(.panel-label):not(.pillar-step):not(.scenario-tag):not(.section-label),.section-header p:not(.panel-label):not(.pillar-step):not(.scenario-tag):not(.section-label){font-size:18px}.scene h1{font-size:28px}}
+
+  .stat-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.15);font-size:12px;text-shadow:0 1px 10px rgba(0,0,0,0.85)}.stat-row:last-child{border-bottom:none}.stat-row .label{color:var(--ink-2);min-width:0}.stat-row .value{color:var(--ink);min-width:0;text-align:right}.stat-row.highlight .value{color:var(--ink);font-weight:600}.pillar-step{margin-bottom:8px;text-shadow:0 1px 10px rgba(0,0,0,0.85)}.spec-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.15);font-size:12px;text-shadow:0 1px 10px rgba(0,0,0,0.85);align-items:flex-start}.spec-line:last-child{border-bottom:none}.spec-line .k{color:var(--ink-2);min-width:0;word-break:break-word;line-height:1.4}.spec-line .v{color:var(--ink);min-width:0;text-align:right;word-break:break-word;line-height:1.4}.scenario-tag{margin-bottom:10px;text-shadow:0 1px 10px rgba(0,0,0,0.85)}.coverage-wrap{width:140px;height:140px;margin:0 auto 14px}.coverage-wrap svg{width:100%;height:100%}.coverage-ring{stroke:rgba(255,255,255,0.5);stroke-width:1;fill:rgba(255,255,255,0.03);opacity:0.7}.coverage-grid line{stroke:var(--border);stroke-width:1}.coverage-node{fill:#fff}.coverage-sweep{transform-origin:center;animation:radar-sweep 5s linear infinite}@keyframes radar-sweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.threat-marker{fill:var(--red);animation:marker-pulse 2.4s ease-in-out infinite}.threat-marker:nth-child(2){animation-delay:0.6s}.threat-marker:nth-child(3){animation-delay:1.2s}@keyframes marker-pulse{0%,100%{opacity:0.4}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.coverage-sweep,.threat-marker{animation:none !important}}
+
+  .btn{display:inline-block;padding:13px 26px;border-radius:2px;font-size:16px;font-weight:600;cursor:pointer;transition:all 0.15s ease;border:1px solid transparent}.btn-primary{background:var(--accent);color:#000}.btn-primary:hover{background:#d9d9d9}.btn-secondary{background:transparent;border-color:var(--border);color:var(--ink)}.btn-secondary:hover{border-color:var(--accent)}section:not(.stage){padding:96px 0;position:relative}.section-label{margin-bottom:14px}.section-header h2{font-size:clamp(20px,2.4vw,28px);line-height:1.25;max-width:700px;margin-bottom:16px}.section-header p:not(.section-label){font-size:16px;color:var(--ink-2);max-width:600px}.reveal{opacity:0;transform:translateY(20px)}.contact{background:var(--bg);border-top:1px solid var(--border)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}.form-group{margin-bottom:16px}.form-group label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:6px}.form-group input,.form-group textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:11px 14px;color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:16px}.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--accent)}.press-kit{border:1px solid var(--border);border-radius:2px;padding:24px}.press-kit h3{font-size:20px;margin-bottom:10px}.press-kit p{color:var(--ink-2);font-size:16px;margin-bottom:18px}.press-kit ul{list-style:none;color:var(--ink-2);font-size:16px;margin-bottom:20px}.press-kit li{padding:5px 0;padding-left:16px;position:relative}.press-kit li::before{content:'—';position:absolute;left:0;color:var(--ink)}
+
+  .scene[data-p="0.000"].active { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: 680px !important; max-width: 90vw !important; }
+  .scene[data-p="0.000"] h1, .scene[data-p="0.000"] h2, .scene[data-p="0.000"] .sub, .scene[data-p="0.000"] .ctas { text-align: center !important; }
+  .scene .ctas { align-items: center; }
+  .scene[data-p="0.000"] .ctas { justify-content: center !important; }
+  .scene[data-p="0.350"] .ctas, .scene[data-p="0.400"] .ctas { justify-content: flex-start !important; }
+  @media(min-width:901px) { .scene { width: min(540px, calc(1280px / 2 - 40px)); top: 50% !important; transform: translateY(-50%) !important; } }
+  @media(min-width:901px) { .scene[data-p="0.000"] { top: 28% !important; } }
+  .btn { padding: 8px 16px !important; font-size: 14px !important; font-family: 'IBM Plex Sans', sans-serif !important; }
+  @media(max-width:900px){ .scene.align-left.active:first-of-type { top: 80px !important; left: max(56px,calc(50% - 620px)) !important; right: auto !important; transform: none !important; width: min(520px,88vw) !important; } .scene.align-left.active:first-of-type h1, .scene.align-left.active:first-of-type .sub, .scene.align-left.active:first-of-type .ctas { text-align: left !important; } }
+
+  .stats-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: rgba(0,0,0,0.05); backdrop-filter: blur(8px); border-top: 1px solid rgba(255,255,255,0.1); padding: 0; font-family: 'Roboto Mono', monospace; display: flex; align-items: center; justify-content: center; height: 60px; }
+  .stats-grid { max-width: 1280px; width: 100%; padding: 0 32px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  @media(min-width:901px) { .stats-grid { width: 1280px; padding: 0 32px; } }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-label { color: rgba(255,255,255,0.55); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .stat-value { color: #ffffff; font-size: 12px; font-weight: 500; }
+  @media(max-width:768px){ .stats-bar { display: none; } .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } body { padding-bottom: 0; } }
+  @media(min-width:769px){ body { padding-bottom: 130px; } }
+
+footer{padding:40px 0;text-align:center;color:var(--ink-3);font-size:12px;border-top:1px solid var(--border)}footer .tag{color:var(--ink-2);margin-bottom:6px}
+</style>
+</head>
+<body class="preloading">
+
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-type" id="preloaderType"></div>
+    <svg class="logo-mark" viewBox="0 0 275 174" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M63.1055 71.0202C77.3543 70.5044 91.2534 73.8848 102.196 83.252C110.165 90.0734 116.049 99.5295 116.395 110.176C116.682 119.001 115.334 124.03 110.546 131.376C105.613 138.944 99.0092 143.877 90.9914 147.86C83.5197 151.413 76.1163 152.611 67.9462 153.133C67.8962 153.141 67.8465 153.151 67.7962 153.156C65.5267 153.365 62.9816 153.134 60.7061 152.984C57.7941 152.793 54.8365 152.543 51.9766 151.945C43.1428 150.098 34.1213 145.406 27.4034 139.386C20.2398 132.967 15.3168 123.439 14.8001 113.81C14.4937 108.101 15.4087 104.126 17.4273 98.8674C17.9039 97.6253 18.3908 96.0812 19.0708 94.9517C19.4551 94.3135 20.0962 93.8471 20.494 93.2049C21.5676 91.4721 22.4827 89.8598 23.8599 88.3302C34.617 76.3834 47.3494 71.8422 63.1055 71.0202ZM75.0426 87.7437L75.1813 87.6476C75.0901 87.2626 72.7918 85.4562 71.9936 84.3393C71.1127 83.5824 68.9673 81.8123 68.0269 81.3334C66.6322 81.0915 64.6246 80.9027 63.2588 81.2741C62.1497 81.5314 57.0264 86.5471 56.1227 87.6699C55.9087 87.0322 55.8533 86.9682 55.3534 86.515C55.9219 85.1162 60.6163 82.4689 61.3916 81.5059L61.3389 81.152C58.4095 81.3974 54.4747 81.987 51.7132 83.0586C50.7026 83.0888 48.9457 83.2846 48.0631 83.7001C46.055 84.1851 44.3588 85.1408 42.5582 85.8998C17.5945 96.4229 14.0097 122.889 38.6771 136.441C41.0925 137.767 45.8286 139.967 48.4247 140.595C49.3985 141.268 51.6877 141.619 52.8212 141.281C53.2583 141.392 53.6301 141.537 54.0514 141.659C61.9403 143.941 71.0994 143.425 78.8531 141.281C80.0061 141.313 82.4252 141.401 83.2097 140.5C85.419 139.906 88.2827 138.57 90.3862 137.613C97.5465 134.357 105.402 127.177 108.139 119.744C109.982 114.738 109.685 107.052 107.242 102.273C102.181 92.3699 93.3928 87.3816 83.535 83.7255C82.1553 82.9456 81.2698 83.0549 79.8127 83.2714C77.3463 82.1707 73.0087 81.5812 70.2357 81.1569L70.0159 81.3539C70.4496 82.0243 72.4053 83.0207 72.799 83.5216C75.0678 85.0647 75.0965 85.4496 76.8627 87.3143C75.5099 87.4157 75.6244 88.1211 75.0426 87.7437Z"/>
+    <path d="M79.8125 83.2714C81.2695 83.0549 82.155 82.9456 83.5348 83.7255C83.8045 84.9613 87.664 86.8317 88.827 87.7667C95.89 93.4444 102.499 101.999 102.392 111.541L102.382 112.611C102.206 122.813 96.1216 130.467 88.4814 136.423C87.1466 137.464 83.7777 139.015 83.2094 140.5C82.425 141.401 80.0059 141.313 78.8528 141.281C82.2636 139.68 82.4045 138.853 85.1513 137.363C83.2949 137.175 78.0054 136.169 76.7003 136.721C76.1422 136.913 75.9876 137.084 75.5217 136.932L75.3701 136.299C73.1162 135.937 58.2954 135.604 56.7327 136.331C56.7091 136.686 56.6667 136.528 56.863 136.823C56.704 137.403 56.7594 137.7 56.1954 137.996C55.4246 137.434 54.8483 136.98 54.1224 136.361C51.4859 136.651 48.8854 137.049 46.2633 137.346C48.629 138.656 50.5104 140.382 52.8209 141.281C51.6875 141.619 49.3983 141.268 48.4244 140.595C47.4391 139.023 44.7098 137.954 43.2604 136.836C36.9971 132.006 32.2699 126.171 29.791 118.572C29.193 116.74 29.4035 114.107 28.8611 112.476C28.7422 112.136 28.8045 111.816 28.8324 111.45C29.0947 111.06 29.2238 107.838 29.4128 106.903C30.6763 100.654 36.0233 92.5797 41.3802 89.1187C43.4005 86.9833 44.3618 86.5792 46.8263 85.0235C47.2479 84.7572 47.9695 84.2086 48.0628 83.7001C48.9454 83.2846 50.7023 83.0888 51.713 83.0586C50.6422 83.611 47.5717 85.6453 47.039 86.6395C47.6334 87.2566 48.4592 87.0373 48.943 87.2922C51.143 87.3677 53.7035 88.1954 55.3532 86.515C55.853 86.9682 55.9084 87.0322 56.1224 87.6699C62.1572 88.4758 69.0922 87.4376 75.0424 87.7437C75.6241 88.1211 75.5096 87.4157 76.8625 87.3143C78.0832 87.927 83.4163 87.1208 84.8587 86.6841C83.0967 85.4713 81.7481 84.2412 79.8125 83.2714ZM49.0724 99.6554C48.3837 99.8078 47.3598 100.105 46.6996 99.9922C45.4961 98.8593 51.1646 90.6302 52.231 89.3157C49.7304 89.1147 47.8719 87.925 45.4738 87.6778C44.4604 87.7983 43.4065 89.3993 42.7557 89.9719C39.3549 92.9638 37.4393 96.048 35.3135 99.8958C32.9834 104.113 32.6804 106.363 32.1373 111.116C33.3864 111.019 34.7118 110.746 35.5902 111.812C35.6326 112.866 34.5658 113.074 33.7045 113.049C33.1606 113.029 32.6168 112.999 32.0739 112.959C32.2196 115.098 32.6348 118.164 33.2809 120.181C33.979 122.359 35.604 124.956 36.7067 127.011C38.5234 130.397 41.7773 133.301 44.5153 135.95C44.8701 136.289 45.4229 136.558 45.9118 136.447C48.2527 135.943 49.992 135.014 52.4315 134.571C51.1006 132.849 49.7896 130.984 48.6961 129.124C48.0082 127.954 44.6603 123.339 48.1822 123.75C48.8255 123.826 49.5856 124.876 49.8027 125.434C50.406 127.024 53.1917 133.95 54.7831 134.041C57.4707 134.195 61.626 133.844 64.4787 133.647C68.6893 133.357 72.5913 134.161 76.6383 134.19C79.4224 131.93 81.9574 121.731 84.7657 124.12C84.7013 127.167 80.6432 132.154 78.8243 134.747C81.4138 135.109 83.1326 135.965 85.4516 136.503C87.1327 136.893 90.3442 132.202 91.2288 131.314C96.5408 125.98 98.2729 120.142 99.6084 113.001C98.2168 112.498 93.628 114.437 95.2277 110.971C96.1197 110.399 98.364 111.223 99.6467 111.161C98.2119 102.261 94.7312 95.0746 87.8228 89.1515C87.1219 88.5505 86.1983 87.2471 85.1008 87.577C82.8346 88.2581 81.4206 88.9762 78.9979 89.2522C80.3716 91.2056 84.9859 97.4665 84.7366 99.6784C82.7905 102.223 80.1201 95.2111 79.6841 94.0142C77.4616 87.9133 75.9831 90.0731 71.064 90.2105C65.5398 90.375 60.0108 90.2076 54.5065 89.7091C53.0832 91.4635 51.9736 92.9441 51.1062 95.0613C50.4614 96.6349 50.1663 97.9682 49.2496 99.3952C49.1937 99.4841 49.1346 99.5708 49.0724 99.6554Z"/>
+    <path d="M48.0635 83.7001C48.9461 83.2846 50.703 83.0888 51.7136 83.0586C50.6429 83.611 47.5724 85.6452 47.0396 86.6395C47.6341 87.2566 48.4599 87.0373 48.9437 87.2922L48.6461 87.517C47.9282 87.3947 47.2804 87.3422 46.6825 86.9218L46.4658 86.5782C46.5604 86.1959 46.556 86.1713 46.8136 85.887L46.5959 85.6973C44.9932 86.3591 43.2684 87.8263 41.994 89.0008C41.9508 89.0405 41.4616 89.1155 41.3809 89.1187C43.4011 86.9833 44.3624 86.5792 46.827 85.0235C47.2486 84.7572 47.9702 84.2086 48.0635 83.7001Z"/>
+    <path d="M65.6618 92.1724C67.789 93.8514 69.8159 96.654 71.7806 98.5962C72.6434 99.4491 74.0097 101.699 75.158 101.906L75.2617 101.924C77.4863 102.327 82.0755 102.186 84.4938 102.197C87.3137 102.21 90.1637 102.272 92.9821 102.3C91.6816 103.461 90.2892 105.23 89.0752 106.558C87.3936 108.396 85.4304 109.997 84.1593 112.118C84.9939 113.224 92.3786 120.814 92.4002 121.525C91.1744 122.63 75.9634 121.374 74.7115 122.413C72.1651 124.527 68.7977 129.265 65.6683 131.858C64.06 130.989 57.6941 122.865 56.3387 122.296C54.1306 121.367 40.5917 122.553 38.8987 121.683L38.8328 121.431C40.5816 118.566 45.4215 114.522 47.1298 112.053C45.6541 110.069 43.9007 108.349 42.2444 106.529C41.1757 105.355 39.3772 103.823 38.6914 102.466L38.8493 102.189C39.0625 102.099 50.7554 102.175 52.1559 102.197C58.283 102.294 56.6656 101.172 60.9083 96.9205C62.472 95.3534 64.1558 93.7104 65.6618 92.1724Z"/>
+    <path d="M99.6094 113.001C98.2178 112.498 93.629 114.437 95.2287 110.971C96.1207 110.399 98.365 111.223 99.6477 111.161C99.6744 111.727 99.7491 112.47 99.6094 113.001Z"/>
+    <path d="M61.339 81.1519C61.7447 80.9642 62.463 81.2862 63.2589 81.274C62.1498 81.5313 57.0265 86.547 56.1228 87.6698C55.9088 87.0321 55.8533 86.9681 55.3535 86.5149C55.9219 85.1161 60.6164 82.4688 61.3917 81.5058L61.339 81.1519Z"/>
+    <path d="M75.371 136.299L75.5227 136.932C75.9885 137.084 76.1431 136.914 76.7012 136.721C74.9679 138.547 71.4659 141.654 69.014 142.322L68.8789 142.197C69.638 140.999 72.6073 138.923 73.6862 137.695C74.0703 137.258 74.8203 136.976 75.371 136.299Z"/>
+    <path d="M56.8629 136.823C58.9799 138.943 61.1509 140.628 63.1065 142.6C60.8936 141.901 59.5478 141.37 57.8453 139.643C57.3424 139.133 56.7527 138.401 56.1953 137.996C56.7593 137.7 56.7039 137.403 56.8629 136.823Z"/>
+    <path d="M71.9941 84.3393C72.3818 83.7182 72.2028 83.8177 72.7995 83.5216C75.0683 85.0647 75.097 85.4496 76.8632 87.3143C75.5104 87.4157 75.6249 88.1211 75.0431 87.7437L75.1818 87.6476C75.0906 87.2627 72.7923 85.4562 71.9941 84.3393Z"/>
+    <path d="M102.393 111.541C103.62 111.246 107.258 111.493 108.296 112.013C107.782 112.614 103.404 112.612 102.383 112.611L102.393 111.541Z"/>
+    <path d="M28.8616 112.476C27.7111 112.574 23.5732 112.636 22.6406 112.179L22.7094 111.956C23.9894 111.408 27.3177 111.478 28.8329 111.45C28.805 111.816 28.7427 112.137 28.8616 112.476Z"/>
+    <path d="M68.0273 81.3335C68.4723 81.2727 69.925 81.006 70.2361 81.157L70.0164 81.354C70.45 82.0244 72.4057 83.0209 72.7995 83.5217C72.2027 83.8178 72.3817 83.7183 71.9941 84.3394C71.1132 83.5825 68.9677 81.8124 68.0273 81.3335Z"/>
+    <path d="M231.064 57.1946C231.243 57.2219 231.287 57.2995 231.453 57.4245C231.488 58.6495 231.186 59.8493 231.086 61.0552C230.987 64.4567 229.661 68.066 229.301 71.3248C228.532 78.2821 226.929 85.1297 225.846 91.9802L217.922 141.196C217.147 146.325 216.629 151.628 215.848 156.767C215.531 158.852 214.936 160.963 214.608 163.02C214.14 165.956 213.916 168.697 213.123 171.598C212.358 171.985 208.835 171.647 207.775 171.622C202.49 171.544 197.205 171.52 191.917 171.552C190.953 171.564 188.233 171.927 187.458 171.583C186.926 169.617 190.259 153.951 190.738 150.677C186.657 150.495 182.493 150.655 178.406 150.628C178.019 150.666 177.331 150.696 177.139 151.13C174.262 157.605 173.226 164.982 169.884 171.24C169.693 171.6 169.167 171.66 168.792 171.691C165.94 171.537 162.895 171.617 160 171.615C155.164 171.61 150.236 171.512 145.405 171.709C144.747 171.738 144.22 172.076 143.53 171.892C143.142 171.409 143.333 170.601 143.502 170.027C145.542 163.129 148.51 156.313 150.974 149.591L172.743 90.9883L180.242 70.8601C181.791 66.6441 183.193 61.7871 185.22 57.8012C185.524 57.2012 195.33 57.4241 196.47 57.4246L216.568 57.4228C221.421 57.4208 226.22 57.5012 231.064 57.1946ZM184.61 130.111C187.607 130.158 191.804 130.321 194.694 130.04C194.77 127.427 195.485 123.467 195.955 120.797C197.37 112.726 198.814 104.678 200.02 96.5686C200.455 93.7917 203.83 78.3682 203.232 76.9628C201.612 82.0375 184.324 129.755 184.453 130.055L184.61 130.111Z"/>
+    <path d="M144.467 57.4961C147.097 57.2664 151.907 57.4028 154.63 57.4076C159.946 57.4167 165.446 57.3343 170.737 57.4782C169.936 62.4125 168.168 66.5268 167.104 71.238C165.289 79.2733 162.736 86.9268 160.526 94.8201L152.942 122.321C152.279 124.666 151.829 127.22 151.182 129.61C150.777 131.84 149.552 134.302 149.127 136.471C148.267 140.866 146.552 145.031 145.471 149.286L141.723 163.51C141.121 165.81 140.586 168.202 139.941 170.493C139.733 171.231 139.278 171.483 138.622 171.792C131.628 171.539 124.623 171.598 117.626 171.603C116.528 171.603 114.018 172.019 113.141 171.676C112.335 170.507 114.089 166.16 114.486 164.723L118.36 150.639L131.359 102.746C133.492 95.0415 135.889 87.2844 137.853 79.5376C138.425 77.1528 139.381 74.4365 140.056 72.1042C140.77 69.6348 143.181 58.7184 144.467 57.4961Z"/>
+    <path d="M273.413 57.3504L274.7 57.3627C274.218 58.8073 273.843 60.6534 273.451 62.1597L271.392 69.8566C270.261 74.2178 268.72 78.424 267.752 82.822C267.399 84.4257 266.963 86.0845 266.528 87.6671L250.571 144.86C249.359 149.31 248.208 153.717 246.818 158.128C245.575 162.075 244.965 167.94 242.867 171.525C242.065 171.902 221.585 171.446 218.536 171.688C218.073 171.767 217.7 171.809 217.237 171.855C217.114 171.799 216.774 171.688 216.764 171.583C216.49 168.583 218.473 163.695 219.245 160.969L223.502 145.525L238.034 92.725L244.879 68.1576C245.779 64.9286 246.58 60.5759 247.772 57.6629C249.012 57.1458 270.239 57.4137 273.413 57.3504Z"/>
+    <path d="M102.87 157.923C102.316 159.96 100.719 171.485 98.8375 171.694C93.821 172.252 88.0189 171.791 82.9887 171.814C63.6512 171.911 44.9309 172.701 27.8321 162.051C19.1438 156.596 12.1619 148.81 7.68131 139.581C6.22705 136.516 4.3898 131.483 3.59443 128.27C-0.200146 112.938 2.17683 98.4565 10.6958 85.1663C14.8176 78.7357 19.4029 72.572 24.4488 66.7695C25.8021 65.1632 28.2156 61.83 30.3539 61.4011C31.026 61.2663 34.2975 61.1229 34.8135 61.4548C34.7713 61.9173 26.6029 72.4191 25.5333 74.0565C15.5486 89.3418 4.45791 108.21 12.6767 126.811C18.888 140.869 32.1228 150.245 46.5669 154.61C49.9507 155.633 53.41 156.11 56.8517 156.605C61.3553 157.539 71.9502 157.349 76.8135 157.306C83.0379 157.253 89.2625 157.25 95.4868 157.296C96.6896 157.293 101.953 156.926 102.653 157.439L102.87 157.923Z"/>
+    <path d="M81.9358 4.13896C83.5424 4.04291 83.1968 3.07347 83.8225 3.1769C83.8042 3.809 83.7638 3.95384 83.1583 4.27471C83.0686 4.55702 83.0169 4.62879 83.1201 4.90715C82.8302 5.51035 78.0453 11.1132 77.4677 11.8028L59.1654 33.2877L44.3589 50.7707C42.5518 52.8758 40.8676 55.0724 38.9208 57.0823C37.4186 57.6008 29.2177 57.621 27.688 57.4043L27.5706 57.134C27.8338 55.8065 30.602 51.9342 31.5581 50.8443C26.6961 51.4269 20.4292 50.5428 15.4653 51.0906C15.0362 51.1379 14.5514 51.1786 14.2383 50.9158C14.6635 49.7011 65.6647 14.9262 71.4774 11.0451L78.3871 6.40778C79.5552 5.62548 80.6861 4.5195 81.9358 4.13896Z"/>
+    <path d="M81.9355 4.13887C82.8362 3.42056 84.8212 1.60886 85.7737 1.50354L85.8611 1.75304C85.4796 2.42971 83.7121 4.39787 83.1198 4.90706C83.0166 4.6287 83.0683 4.55692 83.158 4.27461C83.7636 3.95375 83.804 3.8089 83.8222 3.17681C83.1965 3.07338 83.5421 4.04282 81.9355 4.13887Z"/>
+    </svg>
+  </div>
+</div>
+
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#stage" class="logo" id="logoHome">
+      <img src="assets/logo-iai.svg" alt="IAI" width="46" height="29" loading="eager" fetchpriority="high">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#stage" class="mobile-menu-logo" id="mobileMenuLogo"><img src="assets/logo-iai.svg" alt="IAI" width="46" height="29" loading="eager" fetchpriority="high"></a>
+      <a href="#stage" data-scene-p="0" data-i18n="nav_system">O Sistema</a>
+      <a href="#stage" data-scene-p="0.05" data-i18n="nav_threat">A Ameaça</a>
+      <a href="#stage" data-scene-p="0.25" data-i18n="nav_solution">A Solução</a>
+      <a href="#stage" data-scene-p="0.45" data-i18n="nav_scenarios">Cenários</a>
+      <a href="#stage" data-scene-p="0.65" data-i18n="nav_deepdive">Detalhes Técnicos</a>
+      <a href="#contact" data-i18n="nav_contact">Contato</a>
+      <a href="#contact" class="nav-cta-mobile" data-i18n="nav_cta">Solicitar informações</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Selecionar idioma">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.7 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.7-4-9s1.5-6.5 4-9z"/></svg>
+          <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <div class="lang-option active" data-lang="pt">Português</div>
+          <div class="lang-option" data-lang="en">English</div>
+          <div class="lang-option" data-lang="es">Español</div>
+          <div class="lang-option" data-lang="fr">Français</div>
+          <div class="lang-option" data-lang="de">Deutsch</div>
+        </div>
+      </div>
+      <a href="#contact" class="nav-cta" data-i18n="nav_cta">Solicitar informações</a>
+      <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="stage" id="stage">
+  <video id="scrubVideo" muted playsinline webkit-playsinline preload="none" poster="assets/frames/frame_0001.webp"></video>
+  <div class="stage-scrim"></div>
+
+  <!-- Static PT fallback so the hero text paints immediately, before i18n.js
+       downloads/executes — i18n.js overwrites this innerHTML if another language
+       is detected, but the LCP element no longer waits on the whole script chain. -->
+  <div class="scene align-left active" data-p="0.000" data-pend="0.050" data-i18n="s1"></div>
+  <div class="scene scene-panel align-right" data-p="0.050" data-pend="0.100" data-i18n="s2"></div>
+  <div class="scene scene-panel align-left" data-p="0.100" data-pend="0.150" data-i18n="s3"></div>
+  <div class="scene align-right" data-p="0.150" data-pend="0.200" data-i18n="s4"></div>
+  <div class="scene align-left" data-p="0.200" data-pend="0.250" data-i18n="s5"></div>
+  <div class="scene scene-panel align-right" data-p="0.250" data-pend="0.300" data-i18n="s6"></div>
+  <div class="scene scene-panel align-left" data-p="0.300" data-pend="0.350" data-i18n="s7"></div>
+  <div class="scene scene-panel align-right" data-p="0.350" data-pend="0.400" data-i18n="s8"></div>
+
+  <div class="scene scene-panel align-left" data-p="0.400" data-pend="0.450">
+    <div class="panel-card">
+      <div data-i18n="s9"></div>
+    </div>
+  </div>
+
+  <div class="scene scene-panel align-right" data-p="0.450" data-pend="0.500" data-i18n="s10"></div>
+  <div class="scene scene-panel align-left" data-p="0.500" data-pend="0.550" data-i18n="s11"></div>
+  <div class="scene scene-panel align-right" data-p="0.550" data-pend="0.600" data-i18n="s12"></div>
+  <div class="scene scene-panel align-left" data-p="0.600" data-pend="0.650" data-i18n="s13"></div>
+  <div class="scene scene-panel align-right" data-p="0.650" data-pend="0.712" data-i18n="s14"></div>
+  <div class="scene scene-panel align-left" data-p="0.712" data-pend="0.774" data-i18n="s15"></div>
+  <div class="scene scene-panel align-right" data-p="0.774" data-pend="0.836" data-i18n="s16"></div>
+  <div class="scene scene-panel align-left" data-p="0.836" data-pend="0.900" data-i18n="s17"></div>
+  <div class="scene align-right" data-p="0.900" data-pend="1.010" data-i18n="s18"></div>
+
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header reveal" data-i18n="contact_header"></div>
+    <div class="contact-grid reveal">
+      <form method="POST" action="https://your-backend.example.com/briefing" data-i18n="contact_form"></form>
+      <div class="press-kit" data-i18n="presskit"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" data-i18n="footer"></div>
+</footer>
+
+<script>
+/* Non-blocking loader: dynamically-injected <script> tags download and execute
+   without holding up parsing or paint (unlike a plain <script src> sitting in the
+   document, which the browser can't paint past while it's executing). Order is
+   guaranteed explicitly via the promise chain instead of document position, so
+   gsap loads, then ScrollTrigger + Lenis (both only need gsap, not each other),
+   then i18n.js, then main() — the exact order the old static tags gave, just
+   off the critical rendering path. This replaces an earlier `defer` attempt that
+   broke: `defer` has no effect on the inline script that reads these globals
+   (only external `src` scripts honor it), so it ran before any of them loaded. */
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('Failed to load ' + src));
+    document.head.appendChild(s);
+  });
+}
+// Detect mobile early (before script loading) to skip Lenis on touch devices
+const isMobileEarly = window.matchMedia('(max-width: 768px)').matches;
+
+// Kicking this off in idle time (not at parse time) gives the browser one clear
+// shot to paint the already-in-DOM hero text before the main thread gets busy
+// downloading+evaluating ~170KB of gsap/ScrollTrigger/Lenis — that execution cost
+// is what was showing up as "Element render delay" in the LCP breakdown even
+// though the scripts themselves were already non-blocking on the network side.
+const startLoading = () => {
+  const scripts = [
+    'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js',
+    'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'
+  ];
+  // Skip Lenis on mobile (saves ~50KB)
+  if (!isMobileEarly) scripts.push('https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js');
+  scripts.push('i18n.js');
+
+  loadScript(scripts[0])
+    .then(() => Promise.all(scripts.slice(1).map(loadScript)))
+    .then(main)
+    .catch((err) => console.error(err));
+};
+if ('requestIdleCallback' in window) requestIdleCallback(startLoading, { timeout: 800 });
+else setTimeout(startLoading, 1);
+
+function main() {
+(function () {
+  /* ---------- Always reload into the hero, never mid-page ---------- */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+  window.addEventListener('pageshow', () => window.scrollTo(0, 0)); // covers back-forward cache restores
+
+  /* ---------- Preloader: typed wordmark (desktop only, skip mobile/tablet for performance) ---------- */
+  const preloader = document.getElementById('preloader');
+  const typeEl = document.getElementById('preloaderType');
+  const WORDMARK = 'Hypnosis';
+  const TOTAL_DURATION = 3000; // ms
+
+  function runTyping() {
+    let i = 0;
+    const step = () => {
+      if (i <= WORDMARK.length) {
+        typeEl.textContent = WORDMARK.slice(0, i);
+        i++;
+        setTimeout(step, 110);
+      } else {
+        typeEl.classList.add('type-done');
+      }
+    };
+    setTimeout(step, 700);
+  }
+
+  // Skip typing effect on mobile/tablet (prefers-reduced-motion is separate; this is performance)
+  if (!isMobileEarly) runTyping();
+  else if (typeEl) typeEl.textContent = WORDMARK;
+
+  // Gating this on window 'load' meant waiting for all 768 canvas frames + the
+  // CDN libs to finish downloading FIRST, then adding 3s on top — the preloader
+  // was reading as ~5s+ even though TOTAL_DURATION says 3000. Starting the timer
+  // right here (script already runs after DOM parse) makes 3000ms the real cap.
+  setTimeout(() => {
+    preloader.classList.add('done');
+    document.body.classList.remove('preloading');
+  }, TOTAL_DURATION);
+
+  /* ---------- Language switcher ---------- */
+  const langBtn = document.getElementById('langBtn');
+  const langMenu = document.getElementById('langMenu');
+  const SUPPORTED_LANGS = ['pt', 'en', 'es', 'fr', 'de'];
+
+  langBtn.addEventListener('click', () => {
+    const open = langMenu.classList.toggle('open');
+    langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.lang-switch')) {
+      langMenu.classList.remove('open');
+      langBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  langMenu.querySelectorAll('.lang-option').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      const lang = opt.dataset.lang;
+      applyLanguage(lang);
+      langMenu.querySelectorAll('.lang-option').forEach((o) => o.classList.remove('active'));
+      opt.classList.add('active');
+      langMenu.classList.remove('open');
+      langBtn.setAttribute('aria-expanded', 'false');
+      localStorage.setItem('hypnosis_lang', lang);
+    });
+  });
+
+  function applyLanguage(lang) {
+    const dict = window.HYPNOSIS_I18N[lang] || window.HYPNOSIS_I18N.en;
+    document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de' }[lang] || 'en';
+    document.title = dict.meta_title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', dict.meta_description);
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+  }
+
+  function detectLang() {
+    const stored = localStorage.getItem('hypnosis_lang');
+    if (stored && SUPPORTED_LANGS.includes(stored)) return stored;
+    const browserLangs = navigator.languages || [navigator.language || 'en'];
+    for (const bl of browserLangs) {
+      const prefix = bl.slice(0, 2).toLowerCase();
+      if (SUPPORTED_LANGS.includes(prefix)) return prefix;
+    }
+    return 'en';
+  }
+
+  const initialLang = detectLang();
+  applyLanguage(initialLang);
+  langMenu.querySelectorAll('.lang-option').forEach((o) => o.classList.toggle('active', o.dataset.lang === initialLang));
+
+  /* ---------- Site logic (scroll, video scrub, reveals) ---------- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+  /* ---------- Real <video> scrub ----------
+     Two things had to be true simultaneously for scroll-scrubbing to work, and
+     the first deploy only had one of them:
+     1. Tight GOP (-g 4) so a seek only has to decode a few frames forward from
+        the nearest keyframe — done at encode time.
+     2. The video has to be instantly, fully seekable with no network round-trip
+        per seek. <video src="file.mp4"> normally relies on the server honoring
+        HTTP Range requests so the browser can fetch whatever byte offset a seek
+        needs on demand — but Cloudflare Pages was answering Range requests with
+        a full 200 instead of a partial 206, so every seek beyond what had
+        sequentially downloaded so far just hung. Fetching the whole file up
+        front as a Blob and pointing the video at a blob: URL sidesteps HTTP
+        entirely for playback — every seek resolves against local memory. Same
+        technique the scroll-world reference engine uses (see
+        ~/.claude/skills/scroll-world/skills/scroll-world/references/scrub-engine.js,
+        "loads each clip as a Blob (always seekable)... does NOT depend on HTTP
+        byte-range support"). The file is only 6.9MB, fine to fetch eagerly. */
+  const video = document.getElementById('scrubVideo');
+  let videoReady = false;
+  let seekTarget = 0;
+  let lastAppliedProgress = 0;
+
+  // Blob loading for instant seek (scroll scrub). 5.1MB, 90s timeout should be plenty.
+  const videoUrls = [
+    'assets/video/hypnosis-scrub-optimized.mp4',
+    'assets/video/hypnosis-scrub.mp4'
+  ];
+
+  async function loadVideo() {
+    // Mobile: skip blob load, defer to native streaming after preloader done
+    if (isMobileEarly) {
+      video.src = 'assets/video/hypnosis-scrub-optimized.mp4';
+      return;
+    }
+    for (const url of videoUrls) {
+      try {
+        console.log(`[video] Fetching: ${url}`);
+        const r = await fetch(url);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const blob = await r.blob();
+        if (blob.size < 100000) throw new Error(`Blob too small: ${blob.size}B`);
+        video.src = URL.createObjectURL(blob);
+        console.log(`[video] ✓ Blob ready: ${(blob.size / 1024 / 1024).toFixed(1)}MB`);
+        return;
+      } catch (err) {
+        console.warn(`[video] ✗ ${url}: ${err.message}`);
+      }
+    }
+    console.error('[video] Fallback: native streaming');
+    video.src = 'assets/video/hypnosis-scrub-optimized.mp4';
+  }
+
+  // Defer video load: after preloader done, not during critical render path
+  setTimeout(loadVideo, isMobileEarly ? 500 : 2000);
+
+  // A freshly loaded <video> that's only ever been seeked (never played) doesn't
+  // reliably decode/paint a frame in Chrome — it needs one play()->pause() cycle
+  // first. A muted video is exempt from autoplay-gesture restrictions, so prime
+  // it the moment metadata is ready — no click/touch required.
+  let stageInitialized = false;
+  video.addEventListener('loadedmetadata', () => {
+    videoReady = true;
+    const p = video.play();
+    const afterPrime = () => {
+      video.pause();
+      seekVideo(lastAppliedProgress, true);
+      // Init ScrollTrigger ONLY after video is decoded and seekable
+      if (!stageInitialized) {
+        stageInitialized = true;
+        initStage();
+        ScrollTrigger.refresh();
+      }
+    };
+    if (p && p.then) p.then(afterPrime).catch(afterPrime);
+    else afterPrime();
+  });
+
+  let seekTween = null;
+  function seekVideo(progress, force) {
+    lastAppliedProgress = progress;
+    if (!videoReady || !video.duration) return;
+    seekTarget = Math.max(0, Math.min(video.duration - 0.05, progress * video.duration));
+    if (video.seeking && !force) return; // coalesce
+
+    if (force) {
+      // Force seek (instant, used at init/click)
+      video.currentTime = seekTarget;
+      if (seekTween) seekTween.kill();
+    } else if (Math.abs(video.currentTime - seekTarget) > 0.016) {
+      // Scroll scrub: tween smoothly over 800ms (smooth video playback without stuttering)
+      if (seekTween) seekTween.kill();
+      seekTween = gsap.to(video, {
+        currentTime: seekTarget,
+        duration: 0.8,
+        ease: 'none',
+        overwrite: 'auto'
+      });
+    }
+  }
+  // Catches up once the pending seek resolves, in case scroll moved on meanwhile.
+  video.addEventListener('seeked', () => {
+    if (Math.abs(video.currentTime - seekTarget) > 0.008) video.currentTime = seekTarget;
+  });
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Lenis smooth scroll, driven by GSAP's ticker (official Lenis+GSAP recipe) ----------
+     Lenis intercepts wheel/touch and eases the actual scrollTop itself (inertia-style),
+     then fires 'scroll' events ScrollTrigger listens to via lenis.on('scroll', ScrollTrigger.update).
+     gsap.ticker drives Lenis's raf instead of a separate requestAnimationFrame loop so both
+     stay on the same frame clock — no double-rAF drift, no fighting between two loops. */
+  const progressFill = document.getElementById('progressFill');
+  let cachedMaxScroll = 0;
+  function recomputeMaxScroll() { cachedMaxScroll = document.documentElement.scrollHeight - window.innerHeight; }
+  recomputeMaxScroll();
+
+  function updateProgress(explicitY) {
+    const y = explicitY !== undefined ? explicitY : (window.scrollY || document.documentElement.scrollTop);
+    const progress = cachedMaxScroll > 0 ? Math.min(1, Math.max(0, y / cachedMaxScroll)) : 0;
+    progressFill.style.transform = `scaleY(${progress})`;
+  }
+
+  let lenis = null;
+  function scrollToY(y, animate) {
+    const clamped = Math.max(0, Math.min(cachedMaxScroll, y));
+    if (lenis) lenis.scrollTo(clamped, { immediate: !animate, duration: 1.1 });
+    else window.scrollTo({ top: clamped, behavior: (animate && !reduceMotion) ? 'smooth' : 'auto' });
+  }
+
+  // Lenis: desktop wheel only. On touch it was intercepting the drag gesture and
+  // re-easing it — the finger and the scrollY it produced stopped matching 1:1,
+  // which is exactly why the canvas frame looked like it was jumping to random
+  // images instead of tracking the scroll: the frame is a direct function of
+  // scrollY, so anything that decouples scrollY from the actual gesture breaks it.
+  // Native touch scroll is already smooth and instant — Lenis should never touch it.
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
+    lenis = new Lenis({
+      duration: 0.2,          // 0.2s lag — super suave e fluidez máxima
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      smoothTouch: false      // never ease touch — matches native finger tracking
+    });
+    lenis.on('scroll', (e) => { updateProgress(e.scroll); ScrollTrigger.update(); });
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    window.addEventListener('scroll', () => { updateProgress(); }, { passive: true });
+  }
+
+  window.addEventListener('resize', () => { recomputeMaxScroll(); updateProgress(); });
+  updateProgress();
+
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+
+  function applyProgress(progress) {
+    const p = Math.min(1, Math.max(0, progress));
+    seekVideo(p);
+    scenes.forEach((el) => {
+      const s = parseFloat(el.dataset.p), e = parseFloat(el.dataset.pend);
+      el.classList.toggle('active', p >= s && p < e);
+    });
+  }
+
+  let stageST = null;
+  function initStage() {
+    stageST = ScrollTrigger.create({
+      trigger: '#stage',
+      start: 'top top',
+      end: () => (isMobile ? '+=2400%' : '+=3200%'),
+      pin: true,
+      scrub: isMobile ? false : 0.08, // Desktop: 80ms lag (muito suave + responsivo). Mobile: instant (touch-native)
+      onUpdate: (self) => applyProgress(self.progress),
+      onRefresh: () => recomputeMaxScroll()
+    });
+    applyProgress(0);
+    recomputeMaxScroll();
+    // The pinned #stage inserts a pin-spacer that changes document height AFTER Lenis
+    // already measured it once at construction — resync Lenis's cached scroll range
+    // every time ScrollTrigger recalculates, or the two desync and scroll starts to stutter.
+    if (lenis) ScrollTrigger.addEventListener('refresh', () => lenis.resize());
+  }
+
+  gsap.utils.toArray('.reveal').forEach((el) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  /* ---------- Hamburger menu (tablet/mobile) ---------- */
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinksEl = document.getElementById('navLinks');
+
+  /* ---------- Logo (navbar + inside the open mobile menu): back to hero, closes menu ---------- */
+  function goHome(e) {
+    e.preventDefault();
+    navLinksEl.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+    scrollToY(0, true);
+  }
+  document.getElementById('logoHome').addEventListener('click', goHome);
+  document.getElementById('mobileMenuLogo').addEventListener('click', goHome);
+  hamburgerBtn.addEventListener('click', () => {
+    const open = navLinksEl.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* ---------- Nav links that jump to a point inside the pinned video scroll ---------- */
+  navLinksEl.querySelectorAll('a[data-scene-p]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      navLinksEl.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      const p = parseFloat(link.dataset.sceneP);
+      const target = stageST ? stageST.start + p * (stageST.end - stageST.start) : 0;
+      scrollToY(target, true);
+    });
+  });
+  navLinksEl.querySelectorAll('a:not([data-scene-p])').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinksEl.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+}
+</script>
+
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-label">Engagement Radius</div>
+      <div class="stat-value">48 km</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Interception Velocity</div>
+      <div class="stat-value">127 ms</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Neutralization Efficacy</div>
+      <div class="stat-value">96.4%</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Simultaneous Targets</div>
+      <div class="stat-value">42</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

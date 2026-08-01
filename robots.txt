@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hypnosis-iai.pages.dev/sitemap.xml
