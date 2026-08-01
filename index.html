@@ -76,7 +76,7 @@
   .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
   @media (max-width: 768px) { .container { padding: 0 20px; } }
 
-  #preloader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 0.6s ease,visibility 0.6s ease}#preloader.done{opacity:0;visibility:hidden;pointer-events:none}.preloader-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:60px 80px}#preloader svg.logo-mark{width:420px;height:auto;opacity:0;animation:preloader-in 0.6s ease forwards 0.1s}#preloader svg.logo-mark path{fill:#FFFFFF !important}@keyframes preloader-in{to{opacity:1}}.preloader-type{font-family:'Inter',sans-serif;font-weight:600;font-size:28px;letter-spacing:0.04em;color:#FFFFFF;opacity:0;animation:preloader-in 0.4s ease forwards 0.7s}.preloader-type::after{content:'';display:inline-block;width:2px;height:22px;background:#fff;margin-left:3px;vertical-align:middle;animation:caret-blink 0.8s step-end infinite}.preloader-type.type-done::after{animation:none;opacity:0}@keyframes caret-blink{50%{opacity:0}}@media(max-width:640px){#preloader svg.logo-mark{width:220px}.preloader-type{font-size:20px}.preloader-inner{padding:40px 32px}}
+  #preloader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 0.6s ease,visibility 0.6s ease}#preloader.done{opacity:0;visibility:hidden;pointer-events:none}.preloader-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:60px 80px}#preloader svg.logo-mark{width:420px;height:auto;opacity:0;animation:preloader-in 0.6s ease forwards 0.1s}#preloader svg.logo-mark path{fill:#FFFFFF !important}@keyframes preloader-in{to{opacity:1}}.preloader-type{font-family:'Inter',sans-serif;font-weight:600;font-size:28px;letter-spacing:0.04em;color:#FFFFFF;opacity:0;animation:preloader-in 0.4s ease forwards 0.7s;will-change:transform}.preloader-type::after{content:'';display:inline-block;width:2px;height:22px;background:#fff;margin-left:3px;vertical-align:middle;animation:caret-blink 0.8s step-end infinite}.preloader-type.type-done::after{animation:none;opacity:0}@keyframes caret-blink{50%{opacity:0}}.scene{will-change:transform,opacity}.stage video{will-change:transform}@media(max-width:640px){#preloader svg.logo-mark{width:220px}.preloader-type{font-size:20px}.preloader-inner{padding:40px 32px}}
 
   body.preloading{overflow:hidden;height:100vh}.progress-rail{position:fixed;top:50%;right:28px;transform:translateY(-50%);width:2px;height:30vh;background:rgba(255,255,255,0.12);z-index:300;border-radius:2px}.progress-fill{position:absolute;top:0;left:0;width:100%;height:100%;background:#FFFFFF;transform:scaleY(0);transform-origin:top;will-change:transform;border-radius:2px}@media(max-width:640px){.progress-rail{right:16px;height:24vh}}
 
@@ -253,27 +253,27 @@ function loadScript(src) {
 // Detect mobile early (before script loading) to skip Lenis on touch devices
 const isMobileEarly = window.matchMedia('(max-width: 768px)').matches;
 
-// Kicking this off in idle time (not at parse time) gives the browser one clear
-// shot to paint the already-in-DOM hero text before the main thread gets busy
-// downloading+evaluating ~170KB of gsap/ScrollTrigger/Lenis — that execution cost
-// is what was showing up as "Element render delay" in the LCP breakdown even
-// though the scripts themselves were already non-blocking on the network side.
+// Load GSAP + libs immediately (no requestIdleCallback delay).
+// i18n.js must load and execute BEFORE main() runs.
 const startLoading = () => {
   const scripts = [
-    'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js',
-    'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'
+    'https://unpkg.com/gsap@3.12.5/dist/gsap.min.js',
+    'https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js'
   ];
-  // Skip Lenis on mobile (saves ~50KB)
-  if (!isMobileEarly) scripts.push('https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js');
+  if (!isMobileEarly) scripts.push('https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js');
   scripts.push('i18n.js');
 
+  // Load first script, then rest in sequence to guarantee i18n loads before main
   loadScript(scripts[0])
-    .then(() => Promise.all(scripts.slice(1).map(loadScript)))
+    .then(() => {
+      const remaining = scripts.slice(1);
+      return remaining.reduce((p, src) => p.then(() => loadScript(src)), Promise.resolve());
+    })
     .then(main)
     .catch((err) => console.error(err));
 };
-if ('requestIdleCallback' in window) requestIdleCallback(startLoading, { timeout: 800 });
-else setTimeout(startLoading, 1);
+// Start immediately
+startLoading();
 
 function main() {
 (function () {
@@ -344,6 +344,7 @@ function main() {
   });
 
   function applyLanguage(lang) {
+    if (!window.HYPNOSIS_I18N) return; // i18n not loaded yet, defer
     const dict = window.HYPNOSIS_I18N[lang] || window.HYPNOSIS_I18N.en;
     document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de' }[lang] || 'en';
     document.title = dict.meta_title;
@@ -467,7 +468,7 @@ function main() {
       if (seekTween) seekTween.kill();
       seekTween = gsap.to(video, {
         currentTime: seekTarget,
-        duration: 0.8,
+        duration: 1.0,  // 1s smooth tween (more fluid than 0.8s)
         ease: 'none',
         overwrite: 'auto'
       });
@@ -512,14 +513,14 @@ function main() {
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
-      duration: 0.2,          // 0.2s lag — super suave e fluidez máxima
-      easing: (t) => 1 - Math.pow(1 - t, 3),
+      duration: 0.5,          // 0.5s lag — ultra-smooth, no jank
+      easing: (t) => 1 - Math.pow(1 - t, 3),  // ease-out-cubic
       smoothWheel: true,
       wheelMultiplier: 1,
       smoothTouch: false      // never ease touch — matches native finger tracking
     });
     lenis.on('scroll', (e) => { updateProgress(e.scroll); ScrollTrigger.update(); });
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.add((time) => lenis.raf(time * 1000), false, true);  // last two: prepend=false, useRAF=true
     gsap.ticker.lagSmoothing(0);
   } else {
     window.addEventListener('scroll', () => { updateProgress(); }, { passive: true });
@@ -546,7 +547,7 @@ function main() {
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
       pin: true,
-      scrub: isMobile ? false : 0.08, // Desktop: 80ms lag (muito suave + responsivo). Mobile: instant (touch-native)
+      scrub: isMobile ? false : 0.2, // Desktop: 200ms lag (ultra-smooth, no stutter). Mobile: instant (touch-native)
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
