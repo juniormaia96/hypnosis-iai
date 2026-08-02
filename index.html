@@ -397,15 +397,15 @@ function main() {
   let seekTarget = 0;
   let lastAppliedProgress = 0;
 
-  // Local video file (Full HD HEVC H.265, 20.5MB)
+  // R2 bucket video (Full HD WebM, 61MB, excellent quality via Cloudflare)
   const videoUrls = [
-    'assets/video/hypnosis-scrub-optimized.mp4',
-    'assets/video/hypnosis-scrub.mp4'
+    'https://hypnosis-videos.7f679f81837ab29da882671bf777260c.r2.dev/Hypnosis(1).webm',
+    'https://hypnosis-videos.7f679f81837ab29da882671bf777260c.r2.dev/Hypnosis(1).webm'
   ];
 
   async function loadVideo() {
-    video.src = 'assets/video/hypnosis-scrub-optimized.mp4';
-    console.log('[video] Loading: native streaming');
+    video.src = 'https://hypnosis-videos.7f679f81837ab29da882671bf777260c.r2.dev/Hypnosis(1).webm';
+    console.log('[video] Loading from R2: Full HD WebM streaming');
   }
 
   // Load video immediately
