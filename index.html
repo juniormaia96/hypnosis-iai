@@ -399,13 +399,13 @@ function main() {
 
   // Blob loading for instant seek (scroll scrub). 5.1MB, 90s timeout should be plenty.
   const videoUrls = [
-    'assets/video/hypnosis-scrub-optimized.mp4',
+    'assets/video/hypnosis-scrub-optimized.webm',
     'assets/video/hypnosis-scrub.mp4'
   ];
 
   async function loadVideo() {
     // Skip blob, load directly (blob decoder may have issues in browser sandbox)
-    video.src = 'assets/video/hypnosis-scrub-optimized.mp4';
+    video.src = 'assets/video/hypnosis-scrub-optimized.webm';
     console.log('[video] Loading: native streaming');
   }
 
