@@ -515,7 +515,11 @@ function main() {
     gsap.ticker.add((time) => lenis.raf(time * 1000), false, true);  // last two: prepend=false, useRAF=true
     gsap.ticker.lagSmoothing(0);
   } else {
-    window.addEventListener('scroll', () => { updateProgress(); }, { passive: true });
+    window.addEventListener('scroll', () => {
+      console.log('[scroll] native listener fired');
+      updateProgress();
+      ScrollTrigger.update();
+    }, { passive: true });
   }
 
   window.addEventListener('resize', () => { recomputeMaxScroll(); updateProgress(); });
@@ -526,10 +530,6 @@ function main() {
   function applyProgress(progress) {
     const p = Math.min(1, Math.max(0, progress));
     seekVideo(p);
-    console.log(`[applyProgress] p=${p.toFixed(4)}, active scenes:`, scenes.filter(el => {
-      const s = parseFloat(el.dataset.p), e = parseFloat(el.dataset.pend);
-      return p >= s && p < e;
-    }).length);
     scenes.forEach((el) => {
       const s = parseFloat(el.dataset.p), e = parseFloat(el.dataset.pend);
       el.classList.toggle('active', p >= s && p < e);
@@ -538,17 +538,15 @@ function main() {
 
   let stageST = null;
   function initStage() {
-    console.log('[initStage] Creating ScrollTrigger...');
     stageST = ScrollTrigger.create({
       trigger: '#stage',
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
-      pin: false,  // TEMP: disable pin to debug
+      pin: true,
       scrub: isMobile ? false : 0.2,
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
-    console.log('[initStage] ✓ Created, stageST:', stageST ? 'OK' : 'NULL');
     applyProgress(0);
     recomputeMaxScroll();
     // The pinned #stage inserts a pin-spacer that changes document height AFTER Lenis
