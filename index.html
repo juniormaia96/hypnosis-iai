@@ -184,7 +184,7 @@ footer{padding:40px 0;text-align:center;color:var(--ink-3);font-size:12px;border
 </nav>
 
 <section class="stage" id="stage">
-  <video id="scrubVideo" muted playsinline webkit-playsinline preload="none" poster="assets/frames/frame_0001.webp"></video>
+  <video id="scrubVideo" muted playsinline webkit-playsinline preload="auto" poster="assets/frames/frame_0001.webp"></video>
   <div class="stage-scrim"></div>
 
   <!-- Static PT fallback so the hero text paints immediately, before i18n.js
@@ -404,53 +404,45 @@ function main() {
   ];
 
   async function loadVideo() {
-    // Mobile: skip blob load, defer to native streaming after preloader done
-    if (isMobileEarly) {
-      video.src = 'assets/video/hypnosis-scrub-optimized.mp4';
-      return;
-    }
-    for (const url of videoUrls) {
-      try {
-        console.log(`[video] Fetching: ${url}`);
-        const r = await fetch(url);
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        const blob = await r.blob();
-        if (blob.size < 100000) throw new Error(`Blob too small: ${blob.size}B`);
-        video.src = URL.createObjectURL(blob);
-        console.log(`[video] ✓ Blob ready: ${(blob.size / 1024 / 1024).toFixed(1)}MB`);
-        return;
-      } catch (err) {
-        console.warn(`[video] ✗ ${url}: ${err.message}`);
-      }
-    }
-    console.error('[video] Fallback: native streaming');
+    // Skip blob, load directly (blob decoder may have issues in browser sandbox)
     video.src = 'assets/video/hypnosis-scrub-optimized.mp4';
+    console.log('[video] Loading: native streaming');
   }
 
-  // Defer video load: after preloader done, not during critical render path
-  setTimeout(loadVideo, isMobileEarly ? 500 : 2000);
+  // Load video immediately
+  loadVideo();
+  if (video.load) video.load();  // Force browser to start loading
 
   // A freshly loaded <video> that's only ever been seeked (never played) doesn't
   // reliably decode/paint a frame in Chrome — it needs one play()->pause() cycle
   // first. A muted video is exempt from autoplay-gesture restrictions, so prime
   // it the moment metadata is ready — no click/touch required.
   let stageInitialized = false;
+
+  // Init ScrollTrigger immediately, don't wait for video
+  function initScrollTrigger() {
+    if (!stageInitialized) {
+      stageInitialized = true;
+      initStage();
+      ScrollTrigger.refresh();
+    }
+  }
+
+  // Try to init when video is ready, but also init immediately after 100ms fallback
   video.addEventListener('loadedmetadata', () => {
     videoReady = true;
     const p = video.play();
     const afterPrime = () => {
       video.pause();
       seekVideo(lastAppliedProgress, true);
-      // Init ScrollTrigger ONLY after video is decoded and seekable
-      if (!stageInitialized) {
-        stageInitialized = true;
-        initStage();
-        ScrollTrigger.refresh();
-      }
+      initScrollTrigger();
     };
     if (p && p.then) p.then(afterPrime).catch(afterPrime);
     else afterPrime();
   });
+
+  // Fallback: init after 100ms even if video isn't ready yet
+  setTimeout(initScrollTrigger, 100);
 
   let seekTween = null;
   function seekVideo(progress, force) {
@@ -534,6 +526,10 @@ function main() {
   function applyProgress(progress) {
     const p = Math.min(1, Math.max(0, progress));
     seekVideo(p);
+    console.log(`[applyProgress] p=${p.toFixed(4)}, active scenes:`, scenes.filter(el => {
+      const s = parseFloat(el.dataset.p), e = parseFloat(el.dataset.pend);
+      return p >= s && p < e;
+    }).length);
     scenes.forEach((el) => {
       const s = parseFloat(el.dataset.p), e = parseFloat(el.dataset.pend);
       el.classList.toggle('active', p >= s && p < e);
@@ -542,15 +538,17 @@ function main() {
 
   let stageST = null;
   function initStage() {
+    console.log('[initStage] Creating ScrollTrigger...');
     stageST = ScrollTrigger.create({
       trigger: '#stage',
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
-      pin: true,
-      scrub: isMobile ? false : 0.2, // Desktop: 200ms lag (ultra-smooth, no stutter). Mobile: instant (touch-native)
+      pin: false,  // TEMP: disable pin to debug
+      scrub: isMobile ? false : 0.2,
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
+    console.log('[initStage] ✓ Created, stageST:', stageST ? 'OK' : 'NULL');
     applyProgress(0);
     recomputeMaxScroll();
     // The pinned #stage inserts a pin-spacer that changes document height AFTER Lenis
