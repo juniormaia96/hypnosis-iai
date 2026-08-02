@@ -397,16 +397,16 @@ function main() {
   let seekTarget = 0;
   let lastAppliedProgress = 0;
 
-  // Blob loading for instant seek (scroll scrub). 5.1MB, 90s timeout should be plenty.
+  // R2 bucket video URL (Cloudflare storage)
   const videoUrls = [
-    'assets/video/hypnosis-scrub-optimized.mp4',
-    'assets/video/hypnosis-scrub.mp4'
+    'https://hypnosis-videos.7f679f81837ab29da882671bf777260c.r2.dev/Hypnosis(1).webm',
+    'https://hypnosis-videos.7f679f81837ab29da882671bf777260c.r2.dev/Hypnosis(1).webm'
   ];
 
   async function loadVideo() {
-    // Skip blob, load directly (blob decoder may have issues in browser sandbox)
-    video.src = 'assets/video/hypnosis-scrub-optimized.mp4';
-    console.log('[video] Loading: native streaming');
+    // Load from R2 via Cloudflare public URL
+    video.src = 'https://hypnosis-videos.7f679f81837ab29da882671bf777260c.r2.dev/Hypnosis(1).webm';
+    console.log('[video] Loading from R2: native streaming');
   }
 
   // Load video immediately
