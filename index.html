@@ -456,9 +456,14 @@ function main() {
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
     } else if (Math.abs(video.currentTime - seekTarget) > 0.016) {
-      // Scroll scrub: immediate seek, no lingering tween (stops video dead when scroll stops)
+      // Scroll scrub: smooth tween 0.8s (fluid video, no stutter)
       if (seekTween) seekTween.kill();
-      video.currentTime = seekTarget;  // Direct seek, no tween — eliminates overshoot/delay
+      seekTween = gsap.to(video, {
+        currentTime: seekTarget,
+        duration: 0.8,
+        ease: 'none',
+        overwrite: 'auto'
+      });
     }
   }
   // Catches up once the pending seek resolves, in case scroll moved on meanwhile.
@@ -500,11 +505,11 @@ function main() {
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
-      duration: 0.3,          // 0.3s — faster response, less lag
-      easing: (t) => 1 - Math.pow(1 - t, 4),  // ease-out-quart — smoother curve
+      duration: 0.5,          // 0.5s lag — ultra-smooth, no jank
+      easing: (t) => 1 - Math.pow(1 - t, 3),  // ease-out-cubic
       smoothWheel: true,
-      wheelMultiplier: 1.2,   // slightly faster multiplier for responsiveness
-      smoothTouch: false
+      wheelMultiplier: 1,
+      smoothTouch: false      // never ease touch — matches native finger tracking
     });
     lenis.on('scroll', (e) => { updateProgress(e.scroll); ScrollTrigger.update(); });
     gsap.ticker.add((time) => lenis.raf(time * 1000), false, true);  // last two: prepend=false, useRAF=true
@@ -538,7 +543,7 @@ function main() {
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
       pin: true,
-      scrub: isMobile ? false : 0.05, // Instant stop, no overshoot
+      scrub: isMobile ? false : 0.2, // Desktop: 200ms lag (ultra-smooth, no stutter). Mobile: instant (touch-native)
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
@@ -550,10 +555,9 @@ function main() {
     if (lenis) ScrollTrigger.addEventListener('refresh', () => lenis.resize());
   }
 
-  // Smooth reveals with GSAP
   gsap.utils.toArray('.reveal').forEach((el) => {
     gsap.to(el, {
-      opacity: 1, y: 0, duration: 0.7, ease: 'power3.out',  // power3 for smoother easing
+      opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 85%' }
     });
   });
