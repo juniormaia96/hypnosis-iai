@@ -448,6 +448,7 @@ function main() {
     lastAppliedProgress = progress;
     if (!videoReady || !video.duration) return;
     seekTarget = Math.max(0, Math.min(video.duration - 0.05, progress * video.duration));
+    if (seekTarget < 38 || seekTarget > 102) return; // Only scrub 38s–1:42 (102s)
     if (video.seeking && !force) return; // coalesce
 
     if (force) {
