@@ -471,6 +471,11 @@ function main() {
     if (Math.abs(video.currentTime - seekTarget) > 0.008) video.currentTime = seekTarget;
   });
 
+  // Hide video outside 38s–1:42 range
+  video.addEventListener('timeupdate', () => {
+    video.style.opacity = (video.currentTime >= 38 && video.currentTime <= 102) ? '1' : '0';
+  });
+
   gsap.registerPlugin(ScrollTrigger);
 
   /* ---------- Lenis smooth scroll, driven by GSAP's ticker (official Lenis+GSAP recipe) ----------
