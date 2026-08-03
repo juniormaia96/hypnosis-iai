@@ -404,9 +404,8 @@ function main() {
   ];
 
   async function loadVideo() {
-    video.src = 'https://pub-12bb11161af34bed8e0a2fb8209e1bbf.r2.dev/hypnosis_38to102.mp4';
-    video.style.opacity = '1'; // Force visible while loading
-    console.log('[video] Loading R2: MP4 14.3 MB cropped 38s–1:42');
+    video.src = 'assets/video/hypnosis_38to102.mp4';
+    console.log('[video] Loading local: MP4 14.3 MB cropped 38s–1:42');
   }
 
   // Load video immediately
@@ -471,10 +470,6 @@ function main() {
     if (Math.abs(video.currentTime - seekTarget) > 0.008) video.currentTime = seekTarget;
   });
 
-  // Hide video outside 38s–1:42 range
-  video.addEventListener('timeupdate', () => {
-    video.style.opacity = (video.currentTime >= 38 && video.currentTime <= 102) ? '1' : '0';
-  });
 
   gsap.registerPlugin(ScrollTrigger);
 
