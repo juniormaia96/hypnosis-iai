@@ -451,12 +451,12 @@ function main() {
       // Force seek (instant, used at init/click)
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
-    } else if (Math.abs(video.currentTime - seekTarget) > 0.016) {
-      // Scroll scrub: ultra fast tween 0.15s (real-time tracking, no lag)
+    } else if (Math.abs(video.currentTime - seekTarget) > 0.1) {
+      // Scroll scrub: smooth tween 0.5s (fluid decode, no stutter)
       if (seekTween) seekTween.kill();
       seekTween = gsap.to(video, {
         currentTime: seekTarget,
-        duration: 0.15,
+        duration: 0.5,
         ease: 'none',
         overwrite: 'auto'
       });
@@ -502,7 +502,7 @@ function main() {
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
-      duration: 1.8,          // 1.8s — smooth mas responsivo (não lag excessivo)
+      duration: 3.0,          // 3.0s — muito fluido, menos jank (plenty decode time)
       easing: (t) => 1 - Math.pow(1 - t, 3),  // ease-out-cubic
       smoothWheel: true,
       wheelMultiplier: 1.0,   // 1.0x — responsividade normal
