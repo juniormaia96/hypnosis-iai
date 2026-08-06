@@ -425,10 +425,11 @@ function main() {
   // Try to init when video is ready, but also init immediately after 100ms fallback
   video.addEventListener('loadedmetadata', () => {
     videoReady = true;
+    video.currentTime = 38;  // Seek to 38s immediately (no black screen)
     const p = video.play();
     const afterPrime = () => {
       video.pause();
-      seekVideo(lastAppliedProgress, true);
+      video.currentTime = 38;  // Ensure on frame 38s
       initScrollTrigger();
     };
     if (p && p.then) p.then(afterPrime).catch(afterPrime);
@@ -442,7 +443,8 @@ function main() {
   function seekVideo(progress, force) {
     lastAppliedProgress = progress;
     if (!videoReady || !video.duration) return;
-    seekTarget = Math.max(0, Math.min(video.duration - 0.05, progress * video.duration));
+    // Map scroll progress (0–1) to video range (38s–102s)
+    seekTarget = 38 + progress * (102 - 38);
     if (video.seeking && !force) return; // coalesce
 
     if (force) {
@@ -500,7 +502,7 @@ function main() {
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
-      duration: 1.5,          // 1.5s ease — mais smooth com video pesado (menos frame drops)
+      duration: 2.0,          // 2.0s ease — muito suave com video 28MB (menos jank, mais fluido)
       easing: (t) => 1 - Math.pow(1 - t, 3),  // ease-out-cubic
       smoothWheel: true,
       wheelMultiplier: 1,
