@@ -451,8 +451,8 @@ function main() {
       // Force seek (instant, used at init/click)
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
-    } else if (Math.abs(video.currentTime - seekTarget) > 0.1) {
-      // Scroll scrub: instant seek (no tween stall, browser handles decode)
+    } else if (Math.abs(video.currentTime - seekTarget) > 0.2) {
+      // Scroll scrub: instant seek (no tween stall, browser handles decode, more coalescing)
       if (seekTween) seekTween.kill();
       video.currentTime = seekTarget;
     }
@@ -517,7 +517,7 @@ function main() {
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
       pin: true,
-      scrub: isMobile ? false : 0, // Desktop: instant (zero lag, responsive). Mobile: instant (touch-native)
+      scrub: isMobile ? false : 0.1, // Desktop: 100ms lag (smooths jank, responsive). Mobile: instant (touch-native)
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
