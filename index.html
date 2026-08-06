@@ -451,8 +451,8 @@ function main() {
       // Force seek (instant, used at init/click)
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
-    } else if (Math.abs(video.currentTime - seekTarget) > 0.3) {
-      // Scroll scrub: instant seek (coalesce 0.3s = less frequent seeks, smoother video)
+    } else if (Math.abs(video.currentTime - seekTarget) > 0.8) {
+      // Scroll scrub: instant seek (coalesce 0.8s = minimal seeks, video super smooth)
       if (seekTween) seekTween.kill();
       video.currentTime = seekTarget;
     }
@@ -495,7 +495,7 @@ function main() {
       duration: 2.0,
       easing: (t) => 1 - Math.pow(1 - t, 3),
       smoothWheel: true,
-      wheelMultiplier: 0.7,    // Slow input (70% speed)
+      wheelMultiplier: 0.6,    // Slow input (60% speed)
       smoothTouch: false
     });
     lenis.on('scroll', (e) => { updateProgress(e.scroll); ScrollTrigger.update(); });
