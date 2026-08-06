@@ -452,11 +452,11 @@ function main() {
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
     } else if (Math.abs(video.currentTime - seekTarget) > 0.016) {
-      // Scroll scrub: smooth tween 1.5s (very fluid, no stutter)
+      // Scroll scrub: super fast tween 0.3s (responsive, tracks scroll)
       if (seekTween) seekTween.kill();
       seekTween = gsap.to(video, {
         currentTime: seekTarget,
-        duration: 1.5,
+        duration: 0.3,
         ease: 'none',
         overwrite: 'auto'
       });
@@ -502,10 +502,10 @@ function main() {
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
-      duration: 4.0,          // 4.0s ease — muito fluido, reduz jank video heavy
+      duration: 1.8,          // 1.8s — smooth mas responsivo (não lag excessivo)
       easing: (t) => 1 - Math.pow(1 - t, 3),  // ease-out-cubic
       smoothWheel: true,
-      wheelMultiplier: 0.8,   // 0.8x — desacelera input pra scroll mais controlado
+      wheelMultiplier: 1.0,   // 1.0x — responsividade normal
       smoothTouch: false      // never ease touch — matches native finger tracking
     });
     lenis.on('scroll', (e) => { updateProgress(e.scroll); ScrollTrigger.update(); });
@@ -540,7 +540,7 @@ function main() {
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
       pin: true,
-      scrub: isMobile ? false : 0.1, // Desktop: 100ms lag (suaviza jank). Mobile: instant (touch-native)
+      scrub: isMobile ? false : 0, // Desktop: instant (zero lag, responsive). Mobile: instant (touch-native)
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
