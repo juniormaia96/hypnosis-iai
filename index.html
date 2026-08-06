@@ -488,31 +488,13 @@ function main() {
     else window.scrollTo({ top: clamped, behavior: (animate && !reduceMotion) ? 'smooth' : 'auto' });
   }
 
-  // Lenis: desktop wheel only. On touch it was intercepting the drag gesture and
-  // re-easing it — the finger and the scrollY it produced stopped matching 1:1,
-  // which is exactly why the canvas frame looked like it was jumping to random
-  // images instead of tracking the scroll: the frame is a direct function of
-  // scrollY, so anything that decouples scrollY from the actual gesture breaks it.
-  // Native touch scroll is already smooth and instant — Lenis should never touch it.
+  // Native scroll only (Lenis was causing lag)
+  // Direct browser scroll = responsive, instant, zero lag
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
-    lenis = new Lenis({
-      duration: 3.0,          // 3.0s — muito fluido, menos jank (plenty decode time)
-      easing: (t) => 1 - Math.pow(1 - t, 3),  // ease-out-cubic
-      smoothWheel: true,
-      wheelMultiplier: 1.0,   // 1.0x — responsividade normal
-      smoothTouch: false      // never ease touch — matches native finger tracking
-    });
-    lenis.on('scroll', (e) => { updateProgress(e.scroll); ScrollTrigger.update(); });
-    gsap.ticker.add((time) => lenis.raf(time * 1000), false, true);  // last two: prepend=false, useRAF=true
-    gsap.ticker.lagSmoothing(0);
-  } else {
-    window.addEventListener('scroll', () => {
-      console.log('[scroll] native listener fired');
-      updateProgress();
-      ScrollTrigger.update();
-    }, { passive: true });
-  }
+  window.addEventListener('scroll', () => {
+    updateProgress();
+    ScrollTrigger.update();
+  }, { passive: true });
 
   window.addEventListener('resize', () => { recomputeMaxScroll(); updateProgress(); });
   updateProgress();
