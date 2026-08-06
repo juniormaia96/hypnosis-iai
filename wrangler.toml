@@ -1,7 +1,2 @@
 name = "hypnosis-iai"
 pages_build_output_dir = "."
-
-[env.production]
-routes = [
-  { pattern = "hypnosis-iai-pages.dev", zone_name = "hypnosis-iai-pages.dev" }
-]
