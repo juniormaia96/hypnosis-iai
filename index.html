@@ -452,9 +452,14 @@ function main() {
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
     } else if (Math.abs(video.currentTime - seekTarget) > 0.016) {
-      // Scroll scrub: instant seek (no tween lag with heavy video)
+      // Scroll scrub: smooth tween 1.5s (very fluid, no stutter)
       if (seekTween) seekTween.kill();
-      video.currentTime = seekTarget;
+      seekTween = gsap.to(video, {
+        currentTime: seekTarget,
+        duration: 1.5,
+        ease: 'none',
+        overwrite: 'auto'
+      });
     }
   }
   // Catches up once the pending seek resolves, in case scroll moved on meanwhile.
@@ -497,10 +502,10 @@ function main() {
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
-      duration: 2.5,          // 2.5s ease — muito suave com video 7MB (menos jank, mais fluido, instant seek)
+      duration: 4.0,          // 4.0s ease — muito fluido, reduz jank video heavy
       easing: (t) => 1 - Math.pow(1 - t, 3),  // ease-out-cubic
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 0.8,   // 0.8x — desacelera input pra scroll mais controlado
       smoothTouch: false      // never ease touch — matches native finger tracking
     });
     lenis.on('scroll', (e) => { updateProgress(e.scroll); ScrollTrigger.update(); });
@@ -535,7 +540,7 @@ function main() {
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
       pin: true,
-      scrub: isMobile ? false : 0, // Desktop: instant seek (zero lag, smooth video scrub). Mobile: instant (touch-native)
+      scrub: isMobile ? false : 0.1, // Desktop: 100ms lag (suaviza jank). Mobile: instant (touch-native)
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
