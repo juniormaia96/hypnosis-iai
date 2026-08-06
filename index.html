@@ -452,11 +452,11 @@ function main() {
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
     } else if (Math.abs(video.currentTime - seekTarget) > 0.016) {
-      // Scroll scrub: super fast tween 0.3s (responsive, tracks scroll)
+      // Scroll scrub: ultra fast tween 0.15s (real-time tracking, no lag)
       if (seekTween) seekTween.kill();
       seekTween = gsap.to(video, {
         currentTime: seekTarget,
-        duration: 0.3,
+        duration: 0.15,
         ease: 'none',
         overwrite: 'auto'
       });
