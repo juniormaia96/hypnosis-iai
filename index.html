@@ -184,7 +184,7 @@ footer{padding:40px 0;text-align:center;color:var(--ink-3);font-size:12px;border
 </nav>
 
 <section class="stage" id="stage">
-  <video id="scrubVideo" muted playsinline webkit-playsinline preload="auto" poster="assets/frames/frame_0001.webp"></video>
+  <video id="scrubVideo" type="video/mp4" muted playsinline webkit-playsinline preload="auto" poster="assets/frames/frame_0001.webp"></video>
   <div class="stage-scrim"></div>
 
   <!-- Static PT fallback so the hero text paints immediately, before i18n.js
@@ -404,7 +404,8 @@ function main() {
   ];
 
   async function loadVideo() {
-    video.src = 'assets/video/hypnosis_38to102.mp4';
+    video.src = 'assets/video/hypnosis_38to102.mp4?t=' + Date.now();
+    video.style.opacity = '1';
     console.log('[video] Loading local: MP4 14.3 MB cropped 38s–1:42');
   }
 
