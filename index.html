@@ -397,12 +397,6 @@ function main() {
   let seekTarget = 0;
   let lastAppliedProgress = 0;
 
-  // Local video: Full HD HEVC H.265 CRF 24 (23.2 MB, good quality)
-  const videoUrls = [
-    'assets/video/hypnosis-scrub-optimized.mp4',
-    'assets/video/hypnosis-scrub.mp4'
-  ];
-
   async function loadVideo() {
     video.src = 'assets/video/hypnosis_38to102.mp4?t=' + Date.now();
     video.style.opacity = '1';
