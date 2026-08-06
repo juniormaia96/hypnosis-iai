@@ -452,14 +452,9 @@ function main() {
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
     } else if (Math.abs(video.currentTime - seekTarget) > 0.1) {
-      // Scroll scrub: smooth tween 0.5s (fluid decode, no stutter)
+      // Scroll scrub: instant seek (no tween stall, browser handles decode)
       if (seekTween) seekTween.kill();
-      seekTween = gsap.to(video, {
-        currentTime: seekTarget,
-        duration: 0.5,
-        ease: 'none',
-        overwrite: 'auto'
-      });
+      video.currentTime = seekTarget;
     }
   }
   // Catches up once the pending seek resolves, in case scroll moved on meanwhile.
