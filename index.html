@@ -517,7 +517,7 @@ function main() {
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
       pin: true,
-      scrub: isMobile ? false : 0.1, // Desktop: 100ms lag (smooths jank, responsive). Mobile: instant (touch-native)
+      scrub: isMobile ? false : 0.15, // Desktop: 150ms lag (very smooth). Mobile: instant (touch-native)
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
