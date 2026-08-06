@@ -398,9 +398,9 @@ function main() {
   let lastAppliedProgress = 0;
 
   async function loadVideo() {
-    video.src = 'https://pub-12bb11161af34bed8e0a2fb8209e1bbf.r2.dev/hypnosis_ultra_compressed.mp4?v=' + Date.now();
+    video.src = 'https://pub-12bb11161af34bed8e0a2fb8209e1bbf.r2.dev/hypnosis_ultra_light.mp4?v=' + Date.now();
     video.style.opacity = '1';
-    console.log('[video] Loading R2: MP4 2.5MB ultra-compressed 720p (featherlight decode)');
+    console.log('[video] Loading R2: MP4 2.9MB CRF 34 (smooth, balanced)');
   }
 
   // Load video immediately
@@ -451,8 +451,8 @@ function main() {
       // Force seek (instant, used at init/click)
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
-    } else if (Math.abs(video.currentTime - seekTarget) > 0.8) {
-      // Scroll scrub: instant seek (coalesce 0.8s = minimal seeks, video super smooth)
+    } else if (Math.abs(video.currentTime - seekTarget) > 0.5) {
+      // Scroll scrub: instant seek (coalesce 0.5s = balanced, video smooth + responsive)
       if (seekTween) seekTween.kill();
       video.currentTime = seekTarget;
     }
@@ -495,7 +495,7 @@ function main() {
       duration: 2.0,
       easing: (t) => 1 - Math.pow(1 - t, 3),
       smoothWheel: true,
-      wheelMultiplier: 0.6,    // Slow input (60% speed)
+      wheelMultiplier: 0.7,    // Slow input (70% speed)
       smoothTouch: false
     });
     lenis.on('scroll', (e) => { updateProgress(e.scroll); ScrollTrigger.update(); });
