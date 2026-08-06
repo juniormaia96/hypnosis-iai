@@ -76,7 +76,7 @@
   .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
   @media (max-width: 768px) { .container { padding: 0 20px; } }
 
-  #preloader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 0.6s ease,visibility 0.6s ease}#preloader.done{opacity:0;visibility:hidden;pointer-events:none}.preloader-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:60px 80px}#preloader svg.logo-mark{width:420px;height:auto;opacity:0;animation:preloader-in 0.6s ease forwards 0.1s}#preloader svg.logo-mark path{fill:#FFFFFF !important}@keyframes preloader-in{to{opacity:1}}.preloader-type{font-family:'Inter',sans-serif;font-weight:600;font-size:28px;letter-spacing:0.04em;color:#FFFFFF;opacity:0;animation:preloader-in 0.4s ease forwards 0.7s;will-change:transform}.preloader-type::after{content:'';display:inline-block;width:2px;height:22px;background:#fff;margin-left:3px;vertical-align:middle;animation:caret-blink 0.8s step-end infinite}.preloader-type.type-done::after{animation:none;opacity:0}@keyframes caret-blink{50%{opacity:0}}.scene{will-change:transform,opacity}.stage video{will-change:transform}#scrubVideo{will-change:transform,opacity;backface-visibility:hidden;transform:translateZ(0)}@media(max-width:640px){#preloader svg.logo-mark{width:220px}.preloader-type{font-size:20px}.preloader-inner{padding:40px 32px}}
+  #preloader{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 0.6s ease,visibility 0.6s ease}#preloader.done{opacity:0;visibility:hidden;pointer-events:none}.preloader-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:60px 80px}#preloader svg.logo-mark{width:420px;height:auto;opacity:0;animation:preloader-in 0.6s ease forwards 0.1s}#preloader svg.logo-mark path{fill:#FFFFFF !important}@keyframes preloader-in{to{opacity:1}}.preloader-type{font-family:'Inter',sans-serif;font-weight:600;font-size:28px;letter-spacing:0.04em;color:#FFFFFF;opacity:0;animation:preloader-in 0.4s ease forwards 0.7s;will-change:transform}.preloader-type::after{content:'';display:inline-block;width:2px;height:22px;background:#fff;margin-left:3px;vertical-align:middle;animation:caret-blink 0.8s step-end infinite}.preloader-type.type-done::after{animation:none;opacity:0}@keyframes caret-blink{50%{opacity:0}}.scene{will-change:transform,opacity}.stage video{will-change:transform}#scrubVideo{will-change:transform,opacity;backface-visibility:hidden;transform:translateZ(0);contain:layout}@media(max-width:640px){#preloader svg.logo-mark{width:220px}.preloader-type{font-size:20px}.preloader-inner{padding:40px 32px}}
 
   body.preloading{overflow:hidden;height:100vh}.progress-rail{position:fixed;top:50%;right:28px;transform:translateY(-50%);width:2px;height:30vh;background:rgba(255,255,255,0.12);z-index:300;border-radius:2px}.progress-fill{position:absolute;top:0;left:0;width:100%;height:100%;background:#FFFFFF;transform:scaleY(0);transform-origin:top;will-change:transform;border-radius:2px}@media(max-width:640px){.progress-rail{right:16px;height:24vh}}
 
@@ -506,7 +506,7 @@ function main() {
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
-      duration: 1.2,          // 1.2s ease — suave, sem jank com video pesado
+      duration: 1.5,          // 1.5s ease — mais smooth com video pesado (menos frame drops)
       easing: (t) => 1 - Math.pow(1 - t, 3),  // ease-out-cubic
       smoothWheel: true,
       wheelMultiplier: 1,
@@ -544,7 +544,7 @@ function main() {
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
       pin: true,
-      scrub: isMobile ? false : 0.05, // Desktop: 50ms lag (smooth, less lag com video 61MB). Mobile: instant (touch-native)
+      scrub: isMobile ? false : 0, // Desktop: instant seek (zero lag, smooth video scrub). Mobile: instant (touch-native)
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
