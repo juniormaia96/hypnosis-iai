@@ -451,9 +451,8 @@ function main() {
       // Force seek (instant, used at init/click)
       video.currentTime = seekTarget;
       if (seekTween) seekTween.kill();
-    } else if (Math.abs(video.currentTime - seekTarget) > 0.5) {
-      // Scroll scrub: instant seek (coalesce 0.5s = balanced, video smooth + responsive)
-      if (seekTween) seekTween.kill();
+    } else if (Math.abs(video.currentTime - seekTarget) > 1.0) {
+      // Scroll scrub: minimal seeks (coalesce 1.0s = almost no seeks during scroll)
       video.currentTime = seekTarget;
     }
   }
@@ -488,25 +487,12 @@ function main() {
     else window.scrollTo({ top: clamped, behavior: (animate && !reduceMotion) ? 'smooth' : 'auto' });
   }
 
-  // Lightweight Lenis: 2s easing, smooth scroll (not too fast)
+  // Native scroll only (simplest, most performant)
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  if (!reduceMotion && !isTouch && typeof Lenis !== 'undefined') {
-    lenis = new Lenis({
-      duration: 2.0,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
-      smoothWheel: true,
-      wheelMultiplier: 0.7,    // Slow input (70% speed)
-      smoothTouch: false
-    });
-    lenis.on('scroll', (e) => { updateProgress(e.scroll); ScrollTrigger.update(); });
-    gsap.ticker.add((time) => lenis.raf(time * 1000), false, true);
-    gsap.ticker.lagSmoothing(0);
-  } else {
-    window.addEventListener('scroll', () => {
-      updateProgress();
-      ScrollTrigger.update();
-    }, { passive: true });
-  }
+  window.addEventListener('scroll', () => {
+    updateProgress();
+    ScrollTrigger.update();
+  }, { passive: true });
 
   window.addEventListener('resize', () => { recomputeMaxScroll(); updateProgress(); });
   updateProgress();
@@ -529,7 +515,7 @@ function main() {
       start: 'top top',
       end: () => (isMobile ? '+=2400%' : '+=3200%'),
       pin: true,
-      scrub: isMobile ? false : 0.3, // Desktop: 300ms lag (very smooth, slow animation). Mobile: instant (touch-native)
+      scrub: isMobile ? false : 0, // Desktop: instant. Mobile: instant
       onUpdate: (self) => applyProgress(self.progress),
       onRefresh: () => recomputeMaxScroll()
     });
